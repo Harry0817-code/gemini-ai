@@ -1,7 +1,6 @@
 import 'dotenv/config.js';
 import express from 'express';
 import multer from 'multer';
-import fs from 'fs';
 import { GoogleGenAI } from '@google/genai';
 
 const app = express();
@@ -13,7 +12,6 @@ app.use(express.json());
 
 app.post('/generate-text', async (req, res) => {
   const { prompt } = req.body;
-  const base64Image = req.file.buffer.toString("base64");
 
   try {
     const response = await genAi.models.generateContent({
